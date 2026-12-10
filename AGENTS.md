@@ -2,7 +2,7 @@
 
 Laravel package. Delegates every modality `prism-php/prism` already owns straight through
 untouched, then layers on a small string-keyed registry-of-registries for the missing
-capabilities. Built on `rushing/laravel-popcorn` (registry kernel) and `rushing/prism-cassette`
+capabilities. Built on `rushing/laravel-popcorn` (registry kernel) and `rushing/laravel-cassette`
 (record/replay fixtures), with typed `spatie/laravel-data` value objects throughout.
 
 ## Vendored family-package conventions

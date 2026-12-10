@@ -1,6 +1,6 @@
 {
     "name": "rushing/laravel-prism-plus",
-    "description": "Wrap-and-extend over Prism \u2014 delegates the existing modalities to prism-php/prism and adds the ones Prism has no slot for (rerank, and later audio/video) as parallel first-class modalities that reuse Prism's own provider credentials.",
+    "description": "Wrap-and-extend over Prism — delegates the existing modalities to prism-php/prism and adds the ones Prism has no slot for (rerank, and later audio/video) as parallel first-class modalities that reuse Prism's own provider credentials.",
     "keywords": [
         "laravel",
         "prism",
@@ -24,8 +24,8 @@
         "illuminate/http": "^11.0|^12.0|^13.0",
         "illuminate/support": "^11.0|^12.0|^13.0",
         "prism-php/prism": "*",
+        "rushing/laravel-cassette": "dev-main",
         "rushing/laravel-popcorn": "*",
-        "rushing/prism-cassette": "dev-main",
         "spatie/laravel-data": "^4.0|^5.0"
     },
     "repositories": [
@@ -36,7 +36,7 @@
         },
         {
             "type": "git",
-            "url": "https://github.com/stephenr85/prism-cassette.git"
+            "url": "https://github.com/stephenr85/laravel-cassette.git"
         },
         {
             "type": "git",

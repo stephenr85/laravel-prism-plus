@@ -3,9 +3,9 @@
 namespace Rushing\PrismPlus\Testing;
 
 use Orchestra\Testbench\TestCase;
-use Rushing\PrismCassette\CassetteManager;
-use Rushing\PrismCassette\CassetteServiceProvider;
-use Rushing\PrismCassette\Exceptions\CassetteMissException;
+use Rushing\LaravelCassette\CassetteManager;
+use Rushing\LaravelCassette\CassetteServiceProvider;
+use Rushing\LaravelCassette\Exceptions\CassetteMissException;
 use Rushing\PrismPlus\Data\RerankRequest;
 use Rushing\PrismPlus\Data\RerankResponse;
 use Rushing\PrismPlus\PrismPlus;
@@ -23,7 +23,7 @@ use Spatie\LaravelData\LaravelDataServiceProvider;
  * class, points {@see providerName()} at it, and gets the same bar the maintainer's Voyage/Cohere are
  * held to.
  *
- * **The default lane is cassette replay.** Because prism-cassette is a hard dependency of prism-plus,
+ * **The default lane is cassette replay.** Because laravel-cassette is a hard dependency of prism-plus,
  * the kit composes the record/replay seam directly: {@see rerank()} records the provider's response
  * through `PrismPlus::rerank()` → `RecordingRerankProvider` → `CassetteManager` → `RerankSerializer`,
  * then REPLAYS it and runs the assertions against the replayed response — so conformance is verified

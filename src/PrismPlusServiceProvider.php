@@ -5,9 +5,9 @@ namespace Rushing\PrismPlus;
 use Illuminate\Foundation\AliasLoader;
 use Illuminate\Support\ServiceProvider;
 use Prism\Prism\Prism;
+use Rushing\LaravelCassette\CassetteManager;
 use Rushing\Popcorn\Registries\Registrant;
 use Rushing\Popcorn\Registries\RegistryIndex;
-use Rushing\PrismCassette\CassetteManager;
 use Rushing\PrismPlus\Facades\PrismPlus as PrismPlusFacade;
 use Rushing\PrismPlus\Serializers\ModelListingSerializer;
 use Rushing\PrismPlus\Serializers\RerankSerializer;
@@ -65,7 +65,7 @@ class PrismPlusServiceProvider extends ServiceProvider
     protected function describeCapabilityRegistry(): void {}
 
     /**
-     * Teach prism-cassette to tape the rerank capability. prism-cassette is a hard dependency of
+     * Teach laravel-cassette to tape the rerank capability. laravel-cassette is a hard dependency of
      * prism-plus, so this always registers — the serializer, which owns PrismPlus's
      * RerankRequest/RerankResponse types ("who owns the response type owns the serializer"), plugs
      * into cassette's public extension seam.
@@ -89,7 +89,7 @@ class PrismPlusServiceProvider extends ServiceProvider
     }
 
     /**
-     * Teach prism-cassette to tape the `models` (listing) capability — so the promotion UI and its
+     * Teach laravel-cassette to tape the `models` (listing) capability — so the promotion UI and its
      * tests can run against deterministic recorded fixtures instead of live provider `/models` calls
      * (ADR-0129 §5). Mirrors {@see registerRerankCassetteSerializer()} exactly: listing is a non-Prism
      * capability that tapes through {@see CassetteManager::tape()} directly, so it is armed directly.

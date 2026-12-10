@@ -1,14 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Http;
-use Rushing\PrismCassette\CassetteManager;
+use Rushing\LaravelCassette\CassetteManager;
 use Rushing\PrismPlus\Data\RerankRequest;
 use Rushing\PrismPlus\PrismPlus;
 use Rushing\PrismPlus\Providers\RecordingRerankProvider;
 use Rushing\PrismPlus\Providers\VoyageRerankProvider;
 
 /*
- * prism-cassette is a hard dependency of prism-plus — fixture recording is a first-class "plus", not a
+ * laravel-cassette is a hard dependency of prism-plus — fixture recording is a first-class "plus", not a
  * soft-inject — so every resolved rerank driver is recording-wrapped. The wrapping is transparent: an
  * un-scoped call runs the wrapped vendor driver LIVE via passthrough, so callers who never record are
  * unaffected. The record→replay round-trip proper is exercised in the app suite and the conformance

@@ -21,7 +21,7 @@ composer require rushing/laravel-prism-plus
 ```
 
 This pulls in Prism, [`rushing/laravel-popcorn`](https://github.com/stephenr85/laravel-popcorn) (the
-registry kernel), [`rushing/prism-cassette`](https://github.com/stephenr85/prism-cassette) (record/
+registry kernel), [`rushing/laravel-cassette`](https://github.com/stephenr85/laravel-cassette) (record/
 replay), and `spatie/laravel-data`. The service provider auto-registers.
 
 Optionally publish the config:
@@ -238,12 +238,12 @@ scan at `vendor/rushing/laravel-prism-plus/src/Data`).
 
 ## Fixture recording (bundled)
 
-`rushing/prism-cassette` is a hard dependency — fixture recording is a first-class feature, not an
+`rushing/laravel-cassette` is a hard dependency — fixture recording is a first-class feature, not an
 add-on. Rerank calls tape automatically: make one real call in `record` mode, commit the cassette,
 and every run after replays it offline with no key.
 
 ```php
-use Rushing\PrismCassette\Facades\Cassette;
+use Rushing\LaravelCassette\Facades\Cassette;
 
 $response = Cassette::group('rerank')->record()->play(
     fn () => app(PrismPlus::class)->rerank($request),   // records the live call

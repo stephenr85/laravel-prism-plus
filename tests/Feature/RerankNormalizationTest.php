@@ -16,7 +16,7 @@ $documents = [
 ];
 
 it('resolves the default rerank provider (voyage) from Prism credentials', function () {
-    // The resolved driver is recording-wrapped (prism-cassette is a hard dependency); the wrapped
+    // The resolved driver is recording-wrapped (laravel-cassette is a hard dependency); the wrapped
     // vendor driver is the Voyage reranker.
     $provider = app(PrismPlus::class)->rerankProvider();
 

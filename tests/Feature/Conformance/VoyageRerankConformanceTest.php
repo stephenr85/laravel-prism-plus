@@ -7,7 +7,7 @@ use Rushing\PrismPlus\Testing\RerankProviderConformanceTest;
 
 /**
  * Voyage held to the shipped conformance kit — the maintainer's own provider on the exact bar a third
- * party is. The kit's default lane is cassette replay (prism-cassette is a hard dependency): the base
+ * party is. The kit's default lane is cassette replay (laravel-cassette is a hard dependency): the base
  * records the response through the real record/replay seam, then replays it and asserts against the
  * replayed response. This class only arms the RECORD leg — a token-free `Http::fake()` of a conforming
  * Voyage payload — so conformance is verified with no API key and no network.

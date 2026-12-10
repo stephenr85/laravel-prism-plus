@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Http;
-use Rushing\PrismCassette\CassetteManager;
+use Rushing\LaravelCassette\CassetteManager;
 use Rushing\PrismPlus\Cassette\ModelListingCassetteSubject;
 use Rushing\PrismPlus\Data\ModelDescriptor;
 use Rushing\PrismPlus\Data\ModelListing;
@@ -9,7 +9,7 @@ use Rushing\PrismPlus\PrismPlus;
 use Rushing\PrismPlus\Serializers\ModelListingSerializer;
 
 /*
- * prism-cassette is a hard dependency of prism-plus, so every resolved `models` (listing) driver is
+ * laravel-cassette is a hard dependency of prism-plus, so every resolved `models` (listing) driver is
  * recording-wrapped (ADR-0129 §5 taping follow-up). The wrapping is transparent: an un-scoped call
  * runs the wrapped vendor driver LIVE via passthrough. These lock the serializer's key stability +
  * hydrate round-trip and the transparent passthrough, mirroring the rerank cassette tests.

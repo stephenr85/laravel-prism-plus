@@ -3,8 +3,8 @@
 namespace Rushing\PrismPlus\Tests;
 
 use Orchestra\Testbench\TestCase as Orchestra;
+use Rushing\LaravelCassette\CassetteServiceProvider;
 use Rushing\Popcorn\Laravel\PopcornServiceProvider;
-use Rushing\PrismCassette\CassetteServiceProvider;
 use Rushing\PrismPlus\PrismPlusServiceProvider;
 use Spatie\LaravelData\LaravelDataServiceProvider;
 
@@ -19,7 +19,7 @@ class TestCase extends Orchestra
             // lands on a throwaway and the suite stays green over an empty index (registry-kernel
             // ticket 27 D3). RegistryIndexSharingTest is the tripwire for exactly that.
             PopcornServiceProvider::class,
-            // prism-cassette is a hard dependency now; its provider binds the CassetteManager singleton
+            // laravel-cassette is a hard dependency now; its provider binds the CassetteManager singleton
             // that PrismPlus's rerank serializer registers onto and RecordingRerankProvider tapes through.
             CassetteServiceProvider::class,
             PrismPlusServiceProvider::class,

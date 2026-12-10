@@ -3,7 +3,7 @@
 namespace Rushing\PrismPlus\Providers;
 
 use Illuminate\Contracts\Foundation\Application;
-use Rushing\PrismCassette\CassetteManager;
+use Rushing\LaravelCassette\CassetteManager;
 use Rushing\PrismPlus\Cassette\ModelListingCassetteSubject;
 use Rushing\PrismPlus\Contracts\ModelListProvider;
 use Rushing\PrismPlus\Data\ModelListing;
@@ -11,9 +11,9 @@ use Rushing\PrismPlus\PrismPlusManager;
 
 /**
  * Wraps a resolved {@see ModelListProvider} so `models` (listing) calls record/replay through
- * prism-cassette — the interception seam Prism can't give listing (Prism has no listing slot, so a
+ * laravel-cassette — the interception seam Prism can't give listing (Prism has no listing slot, so a
  * `/models` call never passes through cassette's provider decorator). {@see PrismPlusManager}
- * interposes it around every resolved driver: prism-cassette is a hard dependency of prism-plus, so
+ * interposes it around every resolved driver: laravel-cassette is a hard dependency of prism-plus, so
  * recording is always available and inert unless a cassette is armed (an un-scoped call runs the
  * inner driver live via passthrough).
  *

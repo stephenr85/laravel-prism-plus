@@ -290,7 +290,7 @@ class PrismPlusManager implements Gated, Registry
         return new ModelListInvocable(
             $provider,
             // Wrap in the recording decorator so a `models` call records/replays through
-            // prism-cassette (mirrors rerank's recordable()); inert unless a cassette is armed.
+            // laravel-cassette (mirrors rerank's recordable()); inert unless a cassette is armed.
             fn (): ModelListProvider => new RecordingModelListProvider(
                 $this->makeModelListDriver($provider),
                 $this->app,
@@ -432,7 +432,7 @@ class PrismPlusManager implements Gated, Registry
 
     /**
      * Wrap a resolved rerank driver in cassette record/replay. Fixture recording is a first-class
-     * prism-plus capability — prism-cassette is a hard dependency (the "plus": Prism plus, among other
+     * prism-plus capability — laravel-cassette is a hard dependency (the "plus": Prism plus, among other
      * goodies, universally-useful fixture recording) — so every resolved driver is wrapped, whether the
      * caller reaches it through `PrismPlus::rerank()` or holds it directly via `rerankProvider()`. The
      * wrapper is inert unless a cassette is armed (passthrough runs the driver live), so this changes

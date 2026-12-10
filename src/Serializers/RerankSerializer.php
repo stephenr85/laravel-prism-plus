@@ -2,11 +2,11 @@
 
 namespace Rushing\PrismPlus\Serializers;
 
-use Prism\Prism\ValueObjects\Usage;
-use Rushing\PrismCassette\CassetteManager;
-use Rushing\PrismCassette\Contracts\CassetteSerializer;
-use Rushing\PrismCassette\Contracts\RefinesEventMetering;
-use Rushing\PrismCassette\Events\CassetteResolved;
+use Rushing\LaravelCassette\CassetteManager;
+use Rushing\LaravelCassette\Contracts\CassetteSerializer;
+use Rushing\LaravelCassette\Contracts\RefinesEventMetering;
+use Rushing\LaravelCassette\Events\CassetteResolved;
+use Rushing\LaravelCassette\Support\Usage;
 use Rushing\PrismPlus\Cassette\RerankCassetteSubject;
 use Rushing\PrismPlus\Data\RerankRequest;
 use Rushing\PrismPlus\Data\RerankResponse;

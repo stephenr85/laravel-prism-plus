@@ -3,7 +3,7 @@
 namespace Rushing\PrismPlus\Providers;
 
 use Illuminate\Contracts\Foundation\Application;
-use Rushing\PrismCassette\CassetteManager;
+use Rushing\LaravelCassette\CassetteManager;
 use Rushing\PrismPlus\Cassette\RerankCassetteSubject;
 use Rushing\PrismPlus\Contracts\RerankProvider;
 use Rushing\PrismPlus\Data\RerankRequest;
@@ -11,10 +11,10 @@ use Rushing\PrismPlus\Data\RerankResponse;
 use Rushing\PrismPlus\PrismPlusManager;
 
 /**
- * Wraps a resolved {@see RerankProvider} so rerank calls record/replay through prism-cassette — the
+ * Wraps a resolved {@see RerankProvider} so rerank calls record/replay through laravel-cassette — the
  * interception seam Prism can't give rerank (Prism has no rerank slot, so a rerank call never passes
  * through cassette's provider decorator). {@see PrismPlusManager} interposes it around every resolved
- * driver: prism-cassette is a hard dependency of prism-plus, so recording is always available and
+ * driver: laravel-cassette is a hard dependency of prism-plus, so recording is always available and
  * inert unless a cassette is armed (an un-scoped call runs the inner driver live via passthrough).
  *
  * Wrapping the resolved provider (not just PrismPlus::rerank()) means callers who hold the driver
