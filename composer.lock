@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f8fead76d4eb97e3c8f09b78492c2b7f",
+    "content-hash": "c7fd012c9d671e8583d35dbd9e0de904",
     "packages": [
         {
             "name": "brick/math",
@@ -3458,6 +3458,81 @@
             "time": "2026-11-14T23:23:20+00:00"
         },
         {
+            "name": "rushing/laravel-cassette",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/stephenr85/laravel-cassette.git",
+                "reference": "b66f2a7f106147bf93a41122c71a8ca517fdde0e"
+            },
+            "require": {
+                "illuminate/contracts": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "laravel/ai": "^1.6",
+                "laravel/pint": "^1.0",
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^4.0",
+                "pestphp/pest-plugin-laravel": "^4.0"
+            },
+            "suggest": {
+                "laravel/ai": "Taped automatically: every provider's text steps and image generation record and replay.",
+                "rushing/prism-cassette": "Adapter that tapes prism-php/prism calls through this core."
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Rushing\\LaravelCassette\\CassetteServiceProvider"
+                    ],
+                    "aliases": {
+                        "Cassette": "Rushing\\LaravelCassette\\Facades\\Cassette"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rushing\\LaravelCassette\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Rushing\\LaravelCassette\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "@php vendor/bin/pest"
+                ],
+                "lint": [
+                    "vendor/bin/pint"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Stephen Rushing",
+                    "email": "stephen@rushing.dev"
+                }
+            ],
+            "description": "Deterministic record/replay of AI calls for Laravel tests and application code: engine-neutral core with laravel/ai taping built in",
+            "keywords": [
+                "ai",
+                "cassette",
+                "fixtures",
+                "laravel",
+                "llm",
+                "record",
+                "replay"
+            ],
+            "time": "2026-12-10T19:26:06+00:00"
+        },
+        {
             "name": "rushing/laravel-popcorn",
             "version": "dev-main",
             "source": {
@@ -3594,76 +3669,6 @@
                 "strategy"
             ],
             "time": "2026-11-19T11:54:17+00:00"
-        },
-        {
-            "name": "rushing/prism-cassette",
-            "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/stephenr85/prism-cassette.git",
-                "reference": "e88e317f928c633dfdeb82b456fea3ccd1058407"
-            },
-            "require": {
-                "illuminate/contracts": "^11.0|^12.0|^13.0",
-                "illuminate/support": "^11.0|^12.0|^13.0",
-                "php": "^8.2",
-                "prism-php/prism": "^0.100"
-            },
-            "require-dev": {
-                "laravel/pint": "^1.0",
-                "orchestra/testbench": "^9.0|^10.0|^11.0",
-                "pestphp/pest": "^2.0|^3.0",
-                "pestphp/pest-plugin-laravel": "^2.0|^3.0"
-            },
-            "default-branch": true,
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Rushing\\PrismCassette\\CassetteServiceProvider"
-                    ],
-                    "aliases": {
-                        "Cassette": "Rushing\\PrismCassette\\Facades\\Cassette"
-                    }
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Rushing\\PrismCassette\\": "src/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "Rushing\\PrismCassette\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "@php vendor/bin/pest"
-                ],
-                "lint": [
-                    "vendor/bin/pint"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Stephen Rushing",
-                    "email": "stephen@rushing.dev"
-                }
-            ],
-            "description": "Deterministic Prism record/replay for tests and application code",
-            "keywords": [
-                "fixtures",
-                "laravel",
-                "llm",
-                "prism",
-                "record",
-                "replay"
-            ],
-            "time": "2026-09-01T19:46:52+00:00"
         },
         {
             "name": "spatie/laravel-data",
@@ -10484,7 +10489,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "rushing/prism-cassette": 20
+        "rushing/laravel-cassette": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
@@ -10492,5 +10497,5 @@
         "php": "^8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
